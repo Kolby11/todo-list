@@ -1,0 +1,50 @@
+{
+  "errors": {},
+  "seo": {
+    "description": "Martin Kollár - webdeveloper so zameraním na inovácie a kreativitu. Prehľad mojich skúseností s programovaním, projektami a zručnosťami v oblasti web developmentu.",
+    "keywords": "Martin Kollár, Web Developer, Programátor, Programovacie Zručnosti, Projektový Manažment, Full Stack Developer, Softvérové Inžinierstvo, Web Dizajn, Používateľská Skúsenosť, Vývoj Frontendu, Vývoj Backendu, Vývoj Aplikácií, Programovacie Projekty"
+  },
+  "personal_info": {
+    "name": "Martin Kollár",
+    "email": "mato.kollar2004@gmail.com"
+  },
+  "controls": {
+    "language": {
+      "title": "Jazyk",
+      "toggle": "Prepnúť jazyk"
+    },
+    "theme": {
+      "title": "Téma",
+      "toggle": "Prepnúť medzi svetlým a tmavým režimom",
+      "dark": "Tmavý",
+      "light": "Svetlý"
+    }
+  },
+  "navbar": {
+    "home": "Domov",
+    "about": "O mne",
+    "experience": "Skúsenosti",
+    "projects": "Projekty",
+    "contact": "Kontakt"
+  },
+  "footer": {
+    "text": "Vytvoril so ❤️ Martin Kollár"
+  },
+  "home": {
+    "title": "Domov",
+    "description": "Som softvérový inžinier špecializujúci sa na vývoj <a href='#' target='_blank'>full-stack webových aplikácií</a> a s nadšením vytváram efektívne riešenia. Baví ma pracovať v rôznych oblastiach vrátane vývoja mobilných aplikácií a hier a objavovať nové technológie.",
+    "fields": {
+      "application_development": "Vývoj aplikácií",
+      "software_engineering": "Softvérové Inžinierstvo",
+      "dev_ops": "Dev Ops",
+      "robotics": "Robotika"
+    }
+  },
+  "task": {
+    "options": {
+      "create": "Vytvoriť úlohu",
+      "edit": "Upraviť úlohu",
+      "delete": "Odstrániť úlohu"
+    }
+  }
+}
