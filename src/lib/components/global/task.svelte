@@ -11,31 +11,34 @@
 	let { task }: TaskProps = $props();
 
 	let formattedDate = $derived(
-		task.due_date?.toLocaleDateString('sk-SK', {
-			month: '2-digit',
-			day: '2-digit',
-			year: 'numeric',
-			hour: '2-digit',
-			minute: '2-digit'
-		}) || ''
+		task.due_date
+			? task.due_date.toLocaleDateString('sk-SK', {
+					month: '2-digit',
+					day: '2-digit',
+					year: 'numeric',
+					hour: '2-digit',
+					minute: '2-digit'
+				})
+			: ''
 	);
 </script>
 
-<div>
-	<h3 class="text-lg font-semibold">
-		{task.title} - {formattedDate}
-	</h3>
+<div class="gap-2 rounded-md border-2 p-2">
+	<div class="flex justify-between">
+		<h3 class="text-lg font-semibold">
+			{task.title}
+		</h3>
+		<p class="text-muted-foreground">{formattedDate}</p>
+	</div>
 	<div class="flex justify-between">
 		<div>
-			<p>{task.description}</p>
-			<p>Category: {task.category}</p>
-			<p>Completed: {task.completed ? 'Yes' : 'No'}</p>
+			<p class="text-muted-foreground">{task.description}</p>
 		</div>
 		<div>
-			<Dialog.Trigger class={buttonVariants({ variant: 'outline' })}>
+			<Dialog.Trigger class={buttonVariants({ variant: 'outline', size: 'sm' })}>
 				<PencilIcon />
 			</Dialog.Trigger>
-			<button class={buttonVariants({ variant: 'destructive' })}><TrashIcon /></button>
+			<button class={buttonVariants({ variant: 'destructive', size: 'sm' })}><TrashIcon /></button>
 		</div>
 	</div>
 </div>

@@ -6,51 +6,35 @@
 	import ListContainer from '$lib/components/task/list/listTaskDashboard.svelte';
 	import CreateTaskFormDialog from './form/createTaskFormDialog.svelte';
 	import { t } from 'svelte-i18n';
+	import { getTaskStore } from '$lib/stores/taskStore.svelte';
 
 	let activeDashboardType: 'list' | 'kanban' = $state('list');
+
+	const taskStore = getTaskStore();
 
 	const dashboardOptions = [
 		{ label: 'List', value: 'list' },
 		{ label: 'Kanban', value: 'kanban' }
 	];
-
-	function handleDashboardChange(value: string) {
-		activeDashboardType = value as 'list' | 'kanban';
-	}
 </script>
 
-<div class="p-6">
+<div class="px-6 py-10">
 	<!-- Dashboard option -->
-	<div class="flex items-center justify-end gap-4">
+	<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+		<ToggleSlider options={dashboardOptions} bind:value={activeDashboardType} />
 		<CreateTaskFormDialog data={{ form: { name: '', email: '' } }}>
 			<Dialog.Trigger class={buttonVariants({ variant: 'default' })}>
 				<PlusIcon />
 				{$t('task.options.create')}
 			</Dialog.Trigger>
 		</CreateTaskFormDialog>
-		<ToggleSlider
-			options={dashboardOptions}
-			onChange={handleDashboardChange}
-			initialValue={activeDashboardType}
-		/>
 	</div>
 	<!-- Dashboard Content -->
-	<div class="mt-2 max-h-full grow rounded-lg border-2 p-4">
+	<div class="mt-2 rounded-lg border-2 p-2">
 		{#if activeDashboardType === 'kanban'}
 			<p>Kanban view is under construction.</p>
 		{:else}
-			<ListContainer
-				tasks={[
-					{
-						id: '1',
-						title: 'Sample Task',
-						description: 'This is a sample task',
-						due_date: new Date(),
-						completed: false,
-						category: 'work'
-					}
-				]}
-			/>
+			<ListContainer tasks={taskStore.tasks} />
 		{/if}
 	</div>
 </div>

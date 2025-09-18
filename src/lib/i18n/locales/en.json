@@ -1,13 +1,5 @@
 {
   "errors": {},
-  "seo": {
-    "description": "Martin Kollár - a web developer focused on innovation and creativity. An overview of my experience with programming, projects, and experience in the field of web development.",
-    "keywords": "Martin Kollar, Web Developer, Programmer, Programming Experience, Project Management, Full Stack Developer, Software Engineering, Web Design, User Experience, Frontend Development, Backend Development, Application Development, Coding Projects"
-  },
-  "personal_info": {
-    "name": "Martin Kollar",
-    "email": "mato.kollar2004@gmail.com"
-  },
   "controls": {
     "language": {
       "title": "Language",
@@ -30,15 +22,15 @@
   "footer": {
     "text": "Made with ❤️ by Martin Kollár"
   },
-  "home": {
-    "title": "Home",
-    "description": "I'm a software engineer specializing in full-stack web application development, passionate about creating efficient solutions. I enjoy working across different fields, including mobile and game development, and I'm always eager to explore new technologies and push my skills further.",
-    "fields": {
-      "application_development": "Application Development",
-      "software_engineering": "Software Engineering",
-      "dev_ops": "Dev Ops",
-      "robotics": "Robotics"
-    }
+  "options": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "create": "Create",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm",
+    "more_info": "More info"
   },
   "task": {
     "options": {

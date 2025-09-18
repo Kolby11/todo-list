@@ -4,7 +4,14 @@ export type Task = {
 	id: string;
 	title: string;
 	description?: string;
-	due_date?: Date;
-	completed: boolean;
-	category: TaskCategory;
+	due_date: Date | null;
+	photo_url?: string;
+};
+
+export type TaskDB = {
+	id: string;
+	title: string;
+	description: string;
+	due_date: string | null;
+	photo_url: string | null;
 };

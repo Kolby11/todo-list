@@ -7,7 +7,7 @@
 
 <div class="text-text min-h-screen bg-background">
 	<Navbar {pages} />
-	<main class="flex min-h-[calc(100vh-4rem)] flex-col">
+	<main class="max-h-[calc(100vh-4rem)]">
 		<TaskDashboard />
 	</main>
 </div>

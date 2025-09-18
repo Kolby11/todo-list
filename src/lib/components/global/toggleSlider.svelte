@@ -29,22 +29,19 @@
 
 	type ToggleSliderProps = {
 		options: Option[];
-		onChange: (value: string) => void;
-		initialValue?: string;
+		value?: string;
 		class?: string;
 		variant?: ToggleSliderVariant;
 	};
 
-	let { options, onChange, initialValue, class: className }: ToggleSliderProps = $props();
+	let { options, value = $bindable('list'), class: className }: ToggleSliderProps = $props();
 
-	let selectedValue = $state(initialValue || options[0]?.value || '');
 	let sliderStyle = $state('');
 
 	let containerRef: HTMLDivElement;
 
-	function handleOptionChange(value: string) {
-		selectedValue = value;
-		onChange(value);
+	function handleOptionChange(v: string) {
+		value = v;
 		updateSliderPosition();
 	}
 
@@ -82,18 +79,18 @@
 
 <div
 	bind:this={containerRef}
-	class={`relative inline-flex rounded-md border-2 border-foreground bg-background text-foreground ${className}`}
+	class={`relative inline-flex rounded-md border-2 border-primary bg-background text-primary ${className}`}
 >
 	<!-- Sliding background -->
 	<div
-		class="rounded-m absolute inset-0 rounded-sm bg-foreground transition-all duration-200 ease-in-out"
+		class="rounded-m absolute inset-0 rounded-sm bg-primary transition-all duration-200 ease-in-out"
 		style={sliderStyle}
 	></div>
 
 	{#each options as option}
 		<label
 			for={option.value}
-			class={`z-20 block cursor-pointer px-4 py-2 text-sm font-medium  duration-200 select-none ${selectedValue === option.value ? 'text-background' : ' text-foreground'}`}
+			class={`z-20 block cursor-pointer px-4 py-2 text-sm font-medium duration-200 select-none ${value === option.value ? 'text-background' : ' text-primary'}`}
 		>
 			{option.label}
 			<input
@@ -101,8 +98,8 @@
 				class="sr-only"
 				id={option.value}
 				value={option.value}
-				aria-checked={selectedValue === option.value}
-				bind:group={selectedValue}
+				aria-checked={value === option.value}
+				bind:group={value}
 				onchange={() => handleOptionChange(option.value)}
 			/>
 		</label>

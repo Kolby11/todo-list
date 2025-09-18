@@ -1,18 +1,19 @@
 <script lang="ts">
 	import * as Dialog from '$lib/components/ui/alert-dialog/index.js';
 	import TaskForm from './taskForm.svelte';
+	import { t } from 'svelte-i18n';
 	let { data, children } = $props();
 </script>
 
 <Dialog.Root>
 	<Dialog.Content>
 		<Dialog.Header>
-			<Dialog.Title>Create task</Dialog.Title>
+			<Dialog.Title>{$t('task.create')}</Dialog.Title>
 		</Dialog.Header>
 		<TaskForm {data} />
 		<Dialog.Footer>
-			<Dialog.Cancel>Cancel</Dialog.Cancel>
-			<Dialog.Action>Create</Dialog.Action>
+			<Dialog.Cancel>{$t('options.cancel')}</Dialog.Cancel>
+			<Dialog.Action>{$t('options.create')}</Dialog.Action>
 		</Dialog.Footer>
 	</Dialog.Content>
 	{@render children?.()}

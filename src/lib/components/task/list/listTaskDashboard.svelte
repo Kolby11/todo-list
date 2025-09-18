@@ -10,12 +10,12 @@
 	let { tasks }: ListContainerProps = $props();
 </script>
 
-<ul>
-	<EditTaskFormDialog data={{ form: { name: '', email: '' } }}>
+<EditTaskFormDialog data={{ form: { name: '', email: '' } }}>
+	<ul class="flex flex-col gap-y-2">
 		{#each tasks as task (task.id)}
 			<li>
 				<Task {task} />
 			</li>
 		{/each}
-	</EditTaskFormDialog>
-</ul>
+	</ul>
+</EditTaskFormDialog>

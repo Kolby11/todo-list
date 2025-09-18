@@ -2,6 +2,7 @@
 	import { Input } from '$lib/components/ui/input';
 	import Textarea from '$lib/components/ui/textarea/textarea.svelte';
 	import { taskSchema } from '$lib/schemas';
+	import { getTaskStore } from '$lib/stores/taskStore.svelte';
 	import * as Form from 'formsnap';
 	import { superForm } from 'sveltekit-superforms';
 	import { zod4Client } from 'sveltekit-superforms/adapters';
@@ -12,6 +13,7 @@
 		validators: zod4Client(taskSchema)
 	});
 	const { form: formData, enhance } = form;
+	const taskStore = getTaskStore();
 </script>
 
 <form method="POST" use:enhance>
